@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      margin: 0;
+    }
+    
+    .container {
+      text-align: center;
+    }
+    
+    h1 {
+      font-size: 18px;
+      margin: 0 0 15px 0;
+      font-weight: 600;
+    }
+    
+    .url-container {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 15px;
+      margin: 15px 0;
+      backdrop-filter: blur(10px);
+    }
+    
+    .url-text {
+      font-size: 12px;
+      word-break: break-all;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px;
+      border-radius: 4px;
+      margin: 10px 0;
+      font-family: monospace;
+    }
+    
+    .copy-btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+    
+    .copy-btn:hover {
+      background: #45a049;
+    }
+    
+    .copy-btn:active {
+      transform: translateY(1px);
+    }
+    
+    .status {
+      font-size: 11px;
+      margin-top: 10px;
+      opacity: 0.8;
+    }
+    
+    .error {
+      color: #ff6b6b;
+      font-size: 12px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎥 YouTube Link Extractor</h1>
+    <div class="url-container">
+      <div id="url-display" class="url-text">Click to get YouTube video link</div>
+      <button id="copy-btn" class="copy-btn" style="display: none;">Copy Link</button>
+    </div>
+    <div id="status" class="status">Ready to extract link</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
