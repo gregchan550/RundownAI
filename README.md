@@ -1,12 +1,16 @@
-# YouTube Link Extractor Chrome Extension
+# YouTube Link Extractor & Transcript Chrome Extension
 
-A simple Chrome extension that extracts and displays the current YouTube video URL when you click on the extension icon.
+A powerful Chrome extension that extracts YouTube video links and displays transcripts in a side panel that appears directly on the YouTube page.
 
 ## Features
 
 - 🎥 Automatically detects YouTube video pages
 - 📋 One-click copy to clipboard
-- 🎨 Clean, modern popup interface
+- 📝 **NEW**: YouTube transcript extraction and display
+- 🔍 Search through transcript text
+- 📱 Side panel that appears on the right side of the video
+- 🔄 Toggle on/off functionality with extension icon click
+- 🎨 Clean, modern UI design that integrates with YouTube
 - ⚡ Fast and lightweight
 - 🔄 Works with YouTube's single-page application navigation
 
@@ -20,20 +24,37 @@ A simple Chrome extension that extracts and displays the current YouTube video U
 
 ## Usage
 
+### How it Works
 1. Navigate to any YouTube video page
-2. Click on the extension icon in your Chrome toolbar
-3. The popup will display the current video URL
-4. Click "Copy Link" to copy the URL to your clipboard
+2. Click the extension icon in your Chrome toolbar
+3. A side panel will appear on the right side of the video
+4. The panel shows video information and provides tools
+
+### Features Available
+- **Copy Video Link**: Click to copy the current video URL
+- **Toggle Transcript**: Show/hide the transcript section
+- **Load Transcript**: Fetch and display the video transcript
+- **Search Transcript**: Use the search box to find specific text
+- **Copy Transcript**: Copy the full transcript to clipboard
+- **Close Panel**: Click the "×" button to close the panel
 
 ## Files
 
 - `manifest.json` - Extension configuration
-- `popup.html` - Popup interface
-- `popup.js` - Popup functionality
-- `content.js` - Content script for YouTube pages
+- `background.js` - Background script to handle icon clicks
+- `content.js` - Content script that injects the side panel
+- `sidepanel.css` - Styling for the side panel
 
 ## Notes
 
 - The extension only works on YouTube video pages (`youtube.com/watch`)
 - The extension uses Chrome's Manifest V3
+- The side panel appears as a fixed overlay on the right side
 - No custom icons required - Chrome will use a default icon
+
+## Technical Details
+
+- **Side Panel**: Injected directly into the YouTube page using content scripts
+- **Background Script**: Handles extension icon clicks and communicates with content script
+- **Transcript API**: Uses YouTube's timedtext API with CORS proxy
+- **Responsive Design**: Adapts to different screen sizes
